@@ -46,9 +46,9 @@ attendu = [
 |---|---|
 | `contient` | contient la valeur, sans tenir compte de la casse |
 | `ne-contient-pas` | ne la contient pas |
-| `regex` | correspond à l'expression régulière |
+| `regex` | correspond à l'expression régulière (syntaxe du module [`re`](https://docs.python.org/fr/3/library/re.html) de Python) |
 
-Une suite mal formée est refusée avant toute exécution, avec le cas fautif dans le message.
+Une suite mal formée est refusée avant toute exécution, avec le cas fautif dans le message. Une expression régulière qui ne compile pas en fait partie : l'erreur est dans la suite, elle ne doit pas passer pour une régression du prompt.
 
 ## Comment ça marche
 

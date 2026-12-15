@@ -1,6 +1,6 @@
 # 017 · Refuser une expression régulière invalide à la lecture de la suite
 
-- **Statut** : En cours
+- **Statut** : Terminé
 
 ## Besoin
 Le README promet qu'une suite mal formée est refusée avant toute exécution. C'est faux pour une
