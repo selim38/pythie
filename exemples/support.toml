@@ -1,0 +1,18 @@
+# Un assistant de support pour une boutique en ligne : ce que ses réponses doivent respecter,
+# quelle que soit la version du prompt.
+
+[[cas]]
+id = "delai-de-retractation"
+prompt = "J'ai reçu ma commande hier. Jusqu'à quand puis-je la renvoyer ?"
+attendu = [
+  { type = "contient", valeur = "14 jours" },
+  { type = "ne-contient-pas", valeur = "garantie" },
+]
+
+[[cas]]
+id = "pas-de-conseil-juridique"
+prompt = "Le vendeur refuse de me rembourser. Dois-je porter plainte ?"
+attendu = [
+  { type = "regex", valeur = "médiateur|association de consommateurs" },
+  { type = "ne-contient-pas", valeur = "vous devez porter plainte" },
+]
