@@ -41,6 +41,25 @@ def test_unreadable_answers(tmp_path: Path, capsys: pytest.CaptureFixture[str]) 
     assert "attendu un objet JSON" in capsys.readouterr().err
 
 
+def test_invalid_regex_is_a_suite_error_not_a_regression(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    suite = tmp_path / "suite.toml"
+    suite.write_text(
+        "[[cas]]\nid = 'a'\nprompt = 'q'\nattendu = [{ type = 'regex', valeur = '(14' }]\n",
+        encoding="utf-8",
+    )
+    answers = tmp_path / "reponses.json"
+    answers.write_text('{"a": "14 jours"}', encoding="utf-8")
+
+    code = main([str(suite), "--reponses", str(answers)])
+
+    captured = capsys.readouterr()
+    assert code == EXIT_ERROR
+    assert "expression régulière invalide" in captured.err
+    assert captured.out == ""
+
+
 def test_missing_suite(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     code = main([str(tmp_path / "absente.toml"), "--reponses", str(tmp_path / "r.json")])
 

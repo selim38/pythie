@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from pythie.checks import CHECKS
+from pythie.checks import CHECKS, value_error
 
 
 class SuiteError(Exception):
@@ -76,7 +76,11 @@ def _parse_expectation(raw: Any, where: str) -> Expectation:
     if kind not in CHECKS:
         known = ", ".join(sorted(CHECKS))
         raise SuiteError(f"{where} : type de vérification inconnu « {kind} » (connus : {known})")
-    return Expectation(kind=kind, value=_text(raw, "valeur", where))
+    value = _text(raw, "valeur", where)
+    problem = value_error(kind, value)
+    if problem is not None:
+        raise SuiteError(f"{where} : {problem}")
+    return Expectation(kind=kind, value=value)
 
 
 def _text(raw: dict[str, Any], key: str, where: str) -> str:
