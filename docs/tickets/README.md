@@ -20,3 +20,4 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 014 | Variables dans les prompts : un cas, plusieurs entrées | À faire |
 | 015 | Rapport HTML d'une comparaison | À faire |
 | 016 | Publication sur PyPI | À faire |
+| 017 | [Refuser une expression régulière invalide à la lecture de la suite](017-regex-invalide.md) | En cours |
