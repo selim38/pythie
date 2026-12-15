@@ -1,0 +1,22 @@
+# Tickets
+
+Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTING.md)). Le détail d'un ticket (besoin, critères d'acceptation) est écrit dans `NNN-nom.md` au moment où il passe « En cours ».
+
+| # | Ticket | Statut |
+|---|---|---|
+| 001 | Socle : lecture d'une suite, vérifications, exécution, rapport texte, CI | Terminé |
+| 002 | Rejouer des réponses enregistrées (`ReplayModel`) | Terminé |
+| 003 | Vérifications `contient`, `ne-contient-pas`, `regex` | Terminé |
+| 004 | Sous-commandes `rejouer` et `enregistrer` ; prompt système dans la suite | À faire |
+| 005 | Enregistrer les réponses d'un modèle Claude | À faire |
+| 006 | Empreinte du prompt et du modèle : refuser de rejouer un enregistrement périmé | À faire |
+| 007 | Comparer deux enregistrements : régressions, corrections, inchangés | À faire |
+| 008 | Vérification `json` : réponse valide et conforme à un schéma | À faire |
+| 009 | Plusieurs réponses par cas et taux de réussite | À faire |
+| 010 | Seuil de réussite (`--seuil 0.95`) | À faire |
+| 011 | Coût et latence par cas dans l'enregistrement | À faire |
+| 012 | Vérification par un modèle juge, avec une grille écrite | À faire |
+| 013 | Sorties JSON et JUnit pour la CI | À faire |
+| 014 | Variables dans les prompts : un cas, plusieurs entrées | À faire |
+| 015 | Rapport HTML d'une comparaison | À faire |
+| 016 | Publication sur PyPI | À faire |
