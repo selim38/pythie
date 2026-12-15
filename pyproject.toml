@@ -1,0 +1,48 @@
+[project]
+name = "pythie"
+version = "0.1.0"
+description = "Tests de non-régression pour les prompts : on interroge l'oracle, puis on vérifie ses réponses."
+readme = "README.md"
+authors = [{ name = "Selim" }]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+pythie = "pythie.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W", # erreurs et style de base
+  "B",           # pièges courants
+  "D",           # tout ce qui est public est documenté
+  "I",           # imports triés
+  "N",           # nommage
+  "PTH",         # pathlib plutôt que os.path
+  "RUF",
+  "SIM",         # simplifications
+  "UP",          # syntaxe moderne
+]
+ignore = [
+  "D203", "D213",   # un seul style de docstring : résumé sur la première ligne
+  "RUF001", "RUF002", "RUF003", # le texte est en français : « ’ », « → » et espaces insécables sont voulus
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"] # un test se documente par son nom
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
