@@ -24,11 +24,7 @@ def _excludes(answer: str, value: str) -> str | None:
 
 
 def _matches(answer: str, value: str) -> str | None:
-    try:
-        found = re.search(value, answer)
-    except re.error as error:
-        return f"expression régulière invalide « {value} » : {error}"
-    return None if found else f"ne correspond pas à /{value}/"
+    return None if re.search(value, answer) else f"ne correspond pas à /{value}/"
 
 
 CHECKS: dict[str, Check] = {
@@ -36,3 +32,17 @@ CHECKS: dict[str, Check] = {
     "ne-contient-pas": _excludes,
     "regex": _matches,
 }
+
+
+def value_error(kind: str, value: str) -> str | None:
+    """Dit pourquoi la valeur de référence est inutilisable pour ce type, ou ``None``.
+
+    Appelée à la lecture de la suite. Une valeur fautive ferait échouer son cas à chaque
+    exécution, quelle que soit la réponse : l'erreur est dans la suite, pas dans le prompt.
+    """
+    if kind == "regex":
+        try:
+            re.compile(value)
+        except re.error as error:
+            return f"expression régulière invalide « {value} » : {error}"
+    return None

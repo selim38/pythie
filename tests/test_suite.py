@@ -38,6 +38,10 @@ def test_loads_cases(tmp_path: Path) -> None:
             "devine",
         ),
         ("[[cas]]\nid = 'a'\nprompt = 'q'\nattendu = [{ type = 'contient' }]", "« valeur »"),
+        (
+            "[[cas]]\nid = 'a'\nprompt = 'q'\nattendu = [{ type = 'regex', valeur = '(14' }]",
+            "(« a ») : expression régulière invalide « (14 »",
+        ),
         (VALID + VALID, "utilisé deux fois"),
         ("[[cas", "TOML invalide"),
     ],
