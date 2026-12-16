@@ -7,8 +7,8 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 001 | Socle : lecture d'une suite, vérifications, exécution, rapport texte, CI | Terminé |
 | 002 | Rejouer des réponses enregistrées (`ReplayModel`) | Terminé |
 | 003 | Vérifications `contient`, `ne-contient-pas`, `regex` | Terminé |
-| 004 | Sous-commandes `rejouer` et `enregistrer` ; prompt système dans la suite | À faire |
-| 005 | Enregistrer les réponses d'un modèle Claude | À faire |
+| 004 | [Enregistrer les réponses d'un modèle Claude : sous-commandes `enregistrer` et `rejouer`](004-enregistrer.md) | En cours |
+| 005 | Prompt système commun à la suite, envoyé à chaque cas | À faire |
 | 006 | Empreinte du prompt et du modèle : refuser de rejouer un enregistrement périmé | À faire |
 | 007 | Comparer deux enregistrements : régressions, corrections, inchangés | À faire |
 | 008 | Vérification `json` : réponse valide et conforme à un schéma | À faire |
