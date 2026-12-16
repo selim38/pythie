@@ -1,6 +1,6 @@
 # 004 · Enregistrer les réponses d'un modèle Claude
 
-- **Statut** : En cours
+- **Statut** : Terminé
 
 ## Besoin
 Pythie sait rejouer des réponses, mais il faut aujourd'hui les écrire à la main : l'outil ne sert à
