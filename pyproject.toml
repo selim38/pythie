@@ -5,7 +5,9 @@ description = "Tests de non-régression pour les prompts : on interroge l'oracle
 readme = "README.md"
 authors = [{ name = "Selim" }]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "anthropic>=2.22.0",
+]
 
 [project.scripts]
 pythie = "pythie.cli:main"
