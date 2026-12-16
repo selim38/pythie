@@ -48,3 +48,15 @@ class ReplayModel:
             return self._answers[case.id]
         except KeyError:
             raise ModelError(f"aucune réponse enregistrée pour « {case.id} »") from None
+
+
+def save_answers(path: Path, answers: dict[str, str]) -> None:
+    """Écrit un enregistrement que ``ReplayModel.from_file`` relira.
+
+    Une réponse par ligne logique, indentée et sans échappement des accents : le fichier est
+    versionné, et ce qui change entre deux enregistrements doit se lire dans un ``git diff``.
+    """
+    try:
+        path.write_text(json.dumps(answers, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError as error:
+        raise ModelError(f"{path} : {error.strerror}") from error

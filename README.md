@@ -5,7 +5,7 @@
 **Pythie est un outil de tests de non-régression pour les prompts.** On interroge l'oracle, puis on vérifie ses réponses : une suite décrit ce que chaque réponse doit respecter, et la CI échoue quand une nouvelle version du prompt casse un cas qui passait.
 
 ```console
-$ pythie exemples/support.toml --reponses exemples/reponses-v2.json
+$ pythie rejouer exemples/support.toml --reponses exemples/reponses-v2.json
 ✗ delai-de-retractation
     ne contient pas « 14 jours »
     contient « garantie »
@@ -16,7 +16,7 @@ $ pythie exemples/support.toml --reponses exemples/reponses-v2.json
 
 Modifier un prompt, c'est modifier du code sans tests : la phrase ajoutée pour corriger un cas en dégrade trois autres, et personne ne le voit avant un client. Pythie donne à un prompt ce qu'une fonction a depuis toujours : des cas, des assertions, un verdict.
 
-Projet personnel en construction, mené ticket par ticket. Il sait aujourd'hui vérifier des réponses enregistrées ; l'appel à un vrai modèle et la comparaison de deux exécutions sont les prochains tickets ([docs/tickets](docs/tickets)).
+Projet personnel en construction, mené ticket par ticket. Il sait aujourd'hui enregistrer les réponses d'un modèle Claude et les vérifier ; la comparaison de deux enregistrements fait partie des prochains tickets ([docs/tickets](docs/tickets)).
 
 ## Essayer
 
@@ -24,11 +24,20 @@ Prérequis : [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/selim38/pythie && cd pythie
-uv run pythie exemples/support.toml --reponses exemples/reponses-v1.json   # tout passe
-uv run pythie exemples/support.toml --reponses exemples/reponses-v2.json   # une régression
+uv run pythie rejouer exemples/support.toml --reponses exemples/reponses-v1.json   # tout passe
+uv run pythie rejouer exemples/support.toml --reponses exemples/reponses-v2.json   # une régression
 ```
 
 Le code de sortie est fait pour une CI : `0` tous les cas réussis, `1` au moins un échec, `2` suite ou réponses illisibles.
+
+Pour enregistrer les réponses d'un vrai modèle (les appels sont facturés par Anthropic) :
+
+```bash
+ant auth login   # ou définir ANTHROPIC_API_KEY
+uv run pythie enregistrer exemples/support.toml --sortie reponses.json --modele claude-opus-5-5
+```
+
+Chaque prompt est envoyé une fois, les réponses sont écrites dans l'ordre de la suite. Une erreur, un refus du modèle ou une réponse coupée arrête tout, sans rien écrire : un enregistrement incomplet passerait pour complet en CI ([ADR 002](docs/adr/002-sdk-anthropic-sans-repli.md)).
 
 ## Écrire une suite
 
@@ -56,12 +65,12 @@ Une suite mal formée est refusée avant toute exécution, avec le cas fautif da
 flowchart LR
   S[suite.toml] --> L["suite<br/>lecture et validation"]
   L -->|cas| R["runner"]
-  M["model<br/>réponses enregistrées"] -->|réponse| R
+  M["model<br/>Claude ou réponses enregistrées"] -->|réponse| R
   C["checks<br/>fonctions pures"] --> R
   R -->|verdicts| P["report"]
 ```
 
-Le reste du code ne connaît d'un modèle qu'une méthode, `answer(cas)`. Aujourd'hui elle rejoue un fichier ; demain elle appellera une API et enregistrera ce fichier. Les réponses sont donc des fichiers versionnés : la CI ne coûte rien, donne toujours le même résultat, et la différence entre deux versions d'un prompt se lit dans un `git diff` ([ADR 001](docs/adr/001-enregistrer-puis-rejouer.md)).
+Le reste du code ne connaît d'un modèle qu'une méthode, `answer(cas)`. `ClaudeModel` l'implémente en appelant l'API par le SDK officiel, `ReplayModel` en relisant un fichier. Les réponses sont donc des fichiers versionnés : la CI ne coûte rien, donne toujours le même résultat, et la différence entre deux versions d'un prompt se lit dans un `git diff` ([ADR 001](docs/adr/001-enregistrer-puis-rejouer.md)).
 
 ## Développer
 
@@ -73,7 +82,8 @@ Les conventions du projet tiennent en une page : [CONTRIBUTING.md](CONTRIBUTING.
 
 ## Limites assumées
 
-- **Aucun modèle n'est appelé** : les réponses doivent être enregistrées à la main. C'est le premier ticket à venir.
+- **Claude seulement, sans prompt système** : `enregistrer` envoie le prompt du cas tel quel ; un prompt système commun à la suite est le prochain ticket.
+- **Enregistrement périmé non détecté** : rien n'oblige à réenregistrer après avoir modifié un prompt.
 - **Vérifications textuelles seulement** : rien ne juge encore le ton, l'exactitude ou la structure d'une réponse.
 - **Une réponse par cas** : un modèle n'est pas déterministe, et un cas qui passe une fois sur deux mérite un taux de réussite, pas un oui ou non.
 - **Format en français** : les clés de la suite (`cas`, `attendu`) ne sont pas traduites.

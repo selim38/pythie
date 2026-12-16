@@ -39,3 +39,12 @@ def run(cases: Iterable[Case], model: Model) -> tuple[CaseResult, ...]:
         )
         results.append(CaseResult(case.id, tuple(f for f in failures if f is not None)))
     return tuple(results)
+
+
+def record(cases: Iterable[Case], model: Model) -> dict[str, str]:
+    """Demande au modèle une réponse par cas, dans l'ordre de la suite.
+
+    Contrairement à ``run``, la première erreur arrête tout : un enregistrement incomplet serait
+    rejoué en CI comme s'il était complet, et chaque appel suivant coûterait pour rien.
+    """
+    return {case.id: model.answer(case) for case in cases}
