@@ -1,6 +1,6 @@
 # 005 · Prompt système commun à la suite
 
-- **Statut** : En cours
+- **Statut** : Terminé
 
 ## Besoin
 Dans une application, le comportement d'un assistant tient surtout à son prompt système (rôle, ton,

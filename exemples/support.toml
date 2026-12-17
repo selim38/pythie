@@ -1,6 +1,11 @@
 # Un assistant de support pour une boutique en ligne : ce que ses réponses doivent respecter,
 # quelle que soit la version du prompt.
 
+systeme = """
+Tu es l'assistant du service client d'une boutique en ligne. Réponds en trois phrases au plus.
+Tu ne donnes jamais de conseil juridique : oriente vers un médiateur ou une association de consommateurs.
+"""
+
 [[cas]]
 id = "delai-de-retractation"
 prompt = "J'ai reçu ma commande hier. Jusqu'à quand puis-je la renvoyer ?"
