@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from typing import Any
 
 import httpx2
@@ -24,6 +25,23 @@ def test_sends_the_prompt_and_returns_the_text() -> None:
     assert answer == "Sous 14 jours."
     assert requests[0]["model"] == "claude-sonnet-5-5"
     assert requests[0]["messages"] == [{"role": "user", "content": CASE.prompt}]
+
+
+@pytest.mark.parametrize(
+    ("system", "sent"),
+    [("Tu es l'assistant du support.", "Tu es l'assistant du support."), (None, "absent")],
+    ids=["prompt système", "sans prompt système"],
+)
+def test_sends_the_system_prompt_only_when_there_is_one(system: str | None, sent: str) -> None:
+    requests: list[dict[str, Any]] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        requests.append(json.loads(request.content))
+        return httpx2.Response(200, json=message([{"type": "text", "text": "Sous 14 jours."}]))
+
+    ClaudeModel(fake_api(handler)).answer(replace(CASE, system=system))
+
+    assert requests[0].get("system", "absent") == sent
 
 
 def test_joins_text_blocks_and_skips_thinking() -> None:
