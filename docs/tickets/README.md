@@ -8,7 +8,7 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 002 | Rejouer des réponses enregistrées (`ReplayModel`) | Terminé |
 | 003 | Vérifications `contient`, `ne-contient-pas`, `regex` | Terminé |
 | 004 | [Enregistrer les réponses d'un modèle Claude : sous-commandes `enregistrer` et `rejouer`](004-enregistrer.md) | Terminé |
-| 005 | Prompt système commun à la suite, envoyé à chaque cas | À faire |
+| 005 | [Prompt système commun à la suite, envoyé à chaque cas](005-prompt-systeme.md) | En cours |
 | 006 | Empreinte du prompt et du modèle : refuser de rejouer un enregistrement périmé | À faire |
 | 007 | Comparer deux enregistrements : régressions, corrections, inchangés | À faire |
 | 008 | Vérification `json` : réponse valide et conforme à un schéma | À faire |
