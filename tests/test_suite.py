@@ -25,6 +25,18 @@ def test_loads_cases(tmp_path: Path) -> None:
     )
 
 
+def test_system_prompt_applies_to_every_case(tmp_path: Path) -> None:
+    content = 'systeme = "Réponds en une phrase."\n' + VALID + VALID.replace('"a"', '"b"')
+
+    cases = load_suite(write(tmp_path, content))
+
+    assert [case.system for case in cases] == ["Réponds en une phrase."] * 2
+
+
+def test_no_system_prompt_by_default(tmp_path: Path) -> None:
+    assert load_suite(write(tmp_path, VALID))[0].system is None
+
+
 @pytest.mark.parametrize(
     ("content", "fragment"),
     [
@@ -43,6 +55,8 @@ def test_loads_cases(tmp_path: Path) -> None:
             "(« a ») : expression régulière invalide « (14 »",
         ),
         (VALID + VALID, "utilisé deux fois"),
+        ("systeme = ' '\n" + VALID, "« systeme » doit être un texte non vide"),
+        ("systeme = 3\n" + VALID, "« systeme » doit être un texte non vide"),
         ("[[cas", "TOML invalide"),
     ],
 )

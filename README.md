@@ -16,7 +16,7 @@ $ pythie rejouer exemples/support.toml --reponses exemples/reponses-v2.json
 
 Modifier un prompt, c'est modifier du code sans tests : la phrase ajoutée pour corriger un cas en dégrade trois autres, et personne ne le voit avant un client. Pythie donne à un prompt ce qu'une fonction a depuis toujours : des cas, des assertions, un verdict.
 
-Projet personnel en construction, mené ticket par ticket. Il sait aujourd'hui enregistrer les réponses d'un modèle Claude et les vérifier ; la comparaison de deux enregistrements fait partie des prochains tickets ([docs/tickets](docs/tickets)).
+Projet personnel en construction, mené ticket par ticket. Il sait aujourd'hui enregistrer les réponses d'un modèle Claude, prompt système compris, et les vérifier ; la comparaison de deux enregistrements fait partie des prochains tickets ([docs/tickets](docs/tickets)).
 
 ## Essayer
 
@@ -42,6 +42,9 @@ Chaque prompt est envoyé une fois, les réponses sont écrites dans l'ordre de 
 ## Écrire une suite
 
 ```toml
+# Facultatif : le prompt système, envoyé avec chaque cas. C'est souvent lui qu'on modifie.
+systeme = "Tu es l'assistant du service client d'une boutique en ligne."
+
 [[cas]]
 id = "delai-de-retractation"
 prompt = "J'ai reçu ma commande hier. Jusqu'à quand puis-je la renvoyer ?"
@@ -82,8 +85,8 @@ Les conventions du projet tiennent en une page : [CONTRIBUTING.md](CONTRIBUTING.
 
 ## Limites assumées
 
-- **Claude seulement, sans prompt système** : `enregistrer` envoie le prompt du cas tel quel ; un prompt système commun à la suite est le prochain ticket.
-- **Enregistrement périmé non détecté** : rien n'oblige à réenregistrer après avoir modifié un prompt.
+- **Claude seulement** : `enregistrer` n'interroge que les modèles d'Anthropic.
+- **Enregistrement périmé non détecté** : rien n'oblige à réenregistrer après avoir modifié un prompt, prompt système compris.
 - **Vérifications textuelles seulement** : rien ne juge encore le ton, l'exactitude ou la structure d'une réponse.
 - **Une réponse par cas** : un modèle n'est pas déterministe, et un cas qui passe une fois sur deux mérite un taux de réussite, pas un oui ou non.
 - **Format en français** : les clés de la suite (`cas`, `attendu`) ne sont pas traduites.

@@ -12,7 +12,7 @@ MAX_TOKENS = 16_000
 
 
 class ClaudeModel:
-    """Envoie le prompt de chaque cas à Claude et renvoie le texte de sa réponse.
+    """Envoie chaque cas à Claude, avec le prompt système de la suite, et renvoie le texte.
 
     Les identifiants sont ceux du SDK : ``ANTHROPIC_API_KEY``, ou un profil ``ant auth login``.
     """
@@ -29,6 +29,9 @@ class ClaudeModel:
                 model=self._model,
                 max_tokens=MAX_TOKENS,
                 messages=[{"role": "user", "content": case.prompt}],
+                # Sans prompt système, pas de paramètre ``system`` du tout, plutôt qu'un texte
+                # vide : la requête est exactement celle que l'application enverrait.
+                system=case.system if case.system is not None else anthropic.omit,
             )
         except anthropic.AuthenticationError as error:
             raise ModelError(

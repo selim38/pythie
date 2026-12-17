@@ -22,11 +22,15 @@ class Expectation:
 
 @dataclass(frozen=True)
 class Case:
-    """Un prompt et ce qu'on attend de sa réponse."""
+    """Un prompt et ce qu'on attend de sa réponse.
+
+    ``system`` est le prompt système de la suite, le même pour tous ses cas, ou ``None``.
+    """
 
     id: str
     prompt: str
     expectations: tuple[Expectation, ...]
+    system: str | None = None
 
 
 def load_suite(path: Path) -> tuple[Case, ...]:
@@ -39,6 +43,10 @@ def load_suite(path: Path) -> tuple[Case, ...]:
     except tomllib.TOMLDecodeError as error:
         raise SuiteError(f"{path} : TOML invalide : {error}") from error
 
+    system = data.get("systeme")
+    if system is not None and (not isinstance(system, str) or not system.strip()):
+        raise SuiteError(f"{path} : « systeme » doit être un texte non vide")
+
     raw_cases = data.get("cas")
     if not isinstance(raw_cases, list) or not raw_cases:
         raise SuiteError(f"{path} : la suite ne contient aucun [[cas]]")
@@ -46,7 +54,7 @@ def load_suite(path: Path) -> tuple[Case, ...]:
     cases: list[Case] = []
     seen: set[str] = set()
     for position, raw in enumerate(raw_cases, start=1):
-        case = _parse_case(raw, where=f"{path} : cas n° {position}")
+        case = _parse_case(raw, system, where=f"{path} : cas n° {position}")
         if case.id in seen:
             raise SuiteError(f"{path} : l'identifiant « {case.id} » est utilisé deux fois")
         seen.add(case.id)
@@ -54,7 +62,7 @@ def load_suite(path: Path) -> tuple[Case, ...]:
     return tuple(cases)
 
 
-def _parse_case(raw: Any, where: str) -> Case:
+def _parse_case(raw: Any, system: str | None, where: str) -> Case:
     if not isinstance(raw, dict):
         raise SuiteError(f"{where} : un cas est une table TOML")
     case_id = _text(raw, "id", where)
@@ -66,6 +74,7 @@ def _parse_case(raw: Any, where: str) -> Case:
         id=case_id,
         prompt=_text(raw, "prompt", where),
         expectations=tuple(_parse_expectation(item, where) for item in raw_expectations),
+        system=system,
     )
 
 
