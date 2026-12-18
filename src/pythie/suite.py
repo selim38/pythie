@@ -1,5 +1,7 @@
 """Lecture d'une suite : des cas, et pour chacun ce que la réponse doit respecter."""
 
+import hashlib
+import json
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +33,17 @@ class Case:
     prompt: str
     expectations: tuple[Expectation, ...]
     system: str | None = None
+
+    @property
+    def fingerprint(self) -> str:
+        """Empreinte de ce qui est envoyé au modèle : le prompt système et la question.
+
+        Les vérifications n'en font pas partie : on doit pouvoir les modifier et rejouer les mêmes
+        réponses. Le JSON sépare les deux textes sans ambiguïté (« ab » + « c » ≠ « a » + « bc »).
+        16 caractères suffisent : l'empreinte détecte un oubli, elle ne résiste pas à un attaquant.
+        """
+        sent = json.dumps([self.system, self.prompt], ensure_ascii=False)
+        return hashlib.sha256(sent.encode("utf-8")).hexdigest()[:16]
 
 
 def load_suite(path: Path) -> tuple[Case, ...]:

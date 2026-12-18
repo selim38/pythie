@@ -9,7 +9,7 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 003 | Vérifications `contient`, `ne-contient-pas`, `regex` | Terminé |
 | 004 | [Enregistrer les réponses d'un modèle Claude : sous-commandes `enregistrer` et `rejouer`](004-enregistrer.md) | Terminé |
 | 005 | [Prompt système commun à la suite, envoyé à chaque cas](005-prompt-systeme.md) | Terminé |
-| 006 | Empreinte du prompt et du modèle : refuser de rejouer un enregistrement périmé | À faire |
+| 006 | [Empreinte du prompt : refuser de rejouer un enregistrement périmé](006-empreinte.md) | Terminé |
 | 007 | Comparer deux enregistrements : régressions, corrections, inchangés | À faire |
 | 008 | Vérification `json` : réponse valide et conforme à un schéma | À faire |
 | 009 | Plusieurs réponses par cas et taux de réussite | À faire |
@@ -21,3 +21,4 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 015 | Rapport HTML d'une comparaison | À faire |
 | 016 | Publication sur PyPI | À faire |
 | 017 | [Refuser une expression régulière invalide à la lecture de la suite](017-regex-invalide.md) | Terminé |
+| 018 | Modèle déclaré dans la suite : refuser un enregistrement fait avec un autre modèle | À faire |
