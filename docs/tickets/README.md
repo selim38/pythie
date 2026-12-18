@@ -9,7 +9,7 @@ Un ticket = une branche = une fusion dans `main` ([conventions](../../CONTRIBUTI
 | 003 | Vérifications `contient`, `ne-contient-pas`, `regex` | Terminé |
 | 004 | [Enregistrer les réponses d'un modèle Claude : sous-commandes `enregistrer` et `rejouer`](004-enregistrer.md) | Terminé |
 | 005 | [Prompt système commun à la suite, envoyé à chaque cas](005-prompt-systeme.md) | Terminé |
-| 006 | [Empreinte du prompt : refuser de rejouer un enregistrement périmé](006-empreinte.md) | En cours |
+| 006 | [Empreinte du prompt : refuser de rejouer un enregistrement périmé](006-empreinte.md) | Terminé |
 | 007 | Comparer deux enregistrements : régressions, corrections, inchangés | À faire |
 | 008 | Vérification `json` : réponse valide et conforme à un schéma | À faire |
 | 009 | Plusieurs réponses par cas et taux de réussite | À faire |

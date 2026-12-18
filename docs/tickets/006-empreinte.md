@@ -1,6 +1,6 @@
 # 006 · Empreinte du prompt : refuser de rejouer un enregistrement périmé
 
-- **Statut** : En cours
+- **Statut** : Terminé
 
 ## Besoin
 Un enregistrement vaut pour le prompt qui l'a produit. Si l'on modifie le prompt système ou la
