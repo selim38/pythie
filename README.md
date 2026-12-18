@@ -28,7 +28,7 @@ uv run pythie rejouer exemples/support.toml --reponses exemples/reponses-v1.json
 uv run pythie rejouer exemples/support.toml --reponses exemples/reponses-v2.json   # une régression
 ```
 
-Le code de sortie est fait pour une CI : `0` tous les cas réussis, `1` au moins un échec, `2` suite ou réponses illisibles.
+Le code de sortie est fait pour une CI : `0` tous les cas réussis, `1` au moins un échec, `2` suite ou réponses illisibles, ou réponses périmées.
 
 Pour enregistrer les réponses d'un vrai modèle (les appels sont facturés par Anthropic) :
 
@@ -38,6 +38,15 @@ uv run pythie enregistrer exemples/support.toml --sortie reponses.json --modele 
 ```
 
 Chaque prompt est envoyé une fois, les réponses sont écrites dans l'ordre de la suite. Une erreur, un refus du modèle ou une réponse coupée arrête tout, sans rien écrire : un enregistrement incomplet passerait pour complet en CI ([ADR 002](docs/adr/002-sdk-anthropic-sans-repli.md)).
+
+Chaque réponse est écrite avec l'empreinte de ce qui a été envoyé (prompt système et question). Si l'on modifie l'un ou l'autre sans réenregistrer, `rejouer` refuse de vérifier de vieilles réponses et nomme les cas à réenregistrer. Par exemple, après avoir reformulé la question du premier cas de `exemples/support.toml` :
+
+```console
+$ pythie rejouer exemples/support.toml --reponses exemples/reponses-v1.json
+pythie : réponses périmées pour « delai-de-retractation » : le prompt a changé depuis l'enregistrement, relancez « pythie enregistrer »
+```
+
+Les vérifications ne font pas partie de l'empreinte : on peut les durcir et rejouer les mêmes réponses sans nouvel appel.
 
 ## Écrire une suite
 
@@ -86,7 +95,7 @@ Les conventions du projet tiennent en une page : [CONTRIBUTING.md](CONTRIBUTING.
 ## Limites assumées
 
 - **Claude seulement** : `enregistrer` n'interroge que les modèles d'Anthropic.
-- **Enregistrement périmé non détecté** : rien n'oblige à réenregistrer après avoir modifié un prompt, prompt système compris.
+- **Modèle non vérifié** : un enregistrement fait avec un autre modèle que celui de l'application est rejoué sans avertissement, car la suite ne déclare pas encore de modèle (ticket 018).
 - **Vérifications textuelles seulement** : rien ne juge encore le ton, l'exactitude ou la structure d'une réponse.
 - **Une réponse par cas** : un modèle n'est pas déterministe, et un cas qui passe une fois sur deux mérite un taux de réussite, pas un oui ou non.
 - **Format en français** : les clés de la suite (`cas`, `attendu`) ne sont pas traduites.
