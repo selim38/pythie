@@ -8,7 +8,7 @@ from pathlib import Path
 import anthropic
 
 from pythie.claude import DEFAULT_MODEL, ClaudeModel
-from pythie.model import ModelError, ReplayModel, save_answers
+from pythie.model import ModelError, ReplayModel, save_recordings
 from pythie.report import render_text
 from pythie.runner import record, run
 from pythie.suite import SuiteError, load_suite
@@ -26,10 +26,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         cases = load_suite(args.suite)
         if args.command == "enregistrer":
             answers = record(cases, ClaudeModel(anthropic.Anthropic(), model=args.modele))
-            save_answers(args.sortie, answers)
+            save_recordings(args.sortie, answers)
             print(f"{len(answers)} réponses de {args.modele} enregistrées dans {args.sortie}.")
             return EXIT_OK
         model = ReplayModel.from_file(args.reponses)
+        model.check_fresh(cases)
     except (SuiteError, ModelError) as error:
         print(f"pythie : {error}", file=sys.stderr)
         return EXIT_ERROR
@@ -67,7 +68,7 @@ def _parser() -> argparse.ArgumentParser:
         "rejouer",
         help="vérifie des réponses enregistrées, sans appeler de modèle",
         epilog="Codes de sortie : 0 tous les cas réussis, 1 au moins un échec, 2 suite ou "
-        "réponses illisibles.",
+        "réponses illisibles, ou réponses obtenues avec un autre prompt.",
     )
     replay.add_argument("suite", type=Path, help="fichier TOML décrivant les cas")
     replay.add_argument(
@@ -75,7 +76,7 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         required=True,
         metavar="FICHIER",
-        help="réponses enregistrées, en JSON {identifiant du cas: réponse}",
+        help="réponses écrites par « pythie enregistrer »",
     )
     return parser
 

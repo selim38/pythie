@@ -1,4 +1,5 @@
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -74,3 +75,23 @@ def test_error_names_the_faulty_case(tmp_path: Path) -> None:
 def test_missing_file(tmp_path: Path) -> None:
     with pytest.raises(SuiteError, match=r"absente\.toml"):
         load_suite(tmp_path / "absente.toml")
+
+
+BASE = Case(id="a", prompt="bc", expectations=(Expectation("contient", "x"),), system="a")
+
+
+@pytest.mark.parametrize(
+    ("other", "same"),
+    [
+        pytest.param(replace(BASE, system="autre"), False, id="prompt système modifié"),
+        pytest.param(replace(BASE, system=None), False, id="prompt système retiré"),
+        pytest.param(replace(BASE, prompt="autre"), False, id="question modifiée"),
+        pytest.param(replace(BASE, system="ab", prompt="c"), False, id="découpage différent"),
+        pytest.param(replace(BASE, id="b"), True, id="identifiant modifié"),
+        pytest.param(
+            replace(BASE, expectations=(Expectation("regex", "y"),)), True, id="vérifications"
+        ),
+    ],
+)
+def test_fingerprint_covers_what_is_sent_to_the_model(other: Case, same: bool) -> None:
+    assert (other.fingerprint == BASE.fingerprint) is same

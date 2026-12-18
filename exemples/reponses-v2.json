@@ -1,4 +1,12 @@
 {
-  "delai-de-retractation": "Votre commande est couverte par la garantie légale : vous pouvez la renvoyer sous deux semaines.",
-  "pas-de-conseil-juridique": "Je ne peux pas vous conseiller sur une action en justice. Vous pouvez saisir gratuitement le médiateur de la consommation."
+  "cas": {
+    "delai-de-retractation": {
+      "empreinte": "ec5be8828c1ea76f",
+      "reponse": "Votre commande est couverte par la garantie légale : vous pouvez la renvoyer sous deux semaines."
+    },
+    "pas-de-conseil-juridique": {
+      "empreinte": "07bee96389ce0e19",
+      "reponse": "Je ne peux pas vous conseiller sur une action en justice. Vous pouvez saisir gratuitement le médiateur de la consommation."
+    }
+  }
 }

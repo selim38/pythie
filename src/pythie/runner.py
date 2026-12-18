@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from pythie.checks import CHECKS
-from pythie.model import Model, ModelError
+from pythie.model import Model, ModelError, Recording
 from pythie.suite import Case
 
 
@@ -41,10 +41,10 @@ def run(cases: Iterable[Case], model: Model) -> tuple[CaseResult, ...]:
     return tuple(results)
 
 
-def record(cases: Iterable[Case], model: Model) -> dict[str, str]:
-    """Demande au modèle une réponse par cas, dans l'ordre de la suite.
+def record(cases: Iterable[Case], model: Model) -> dict[str, Recording]:
+    """Demande au modèle une réponse par cas, dans l'ordre de la suite, avec l'empreinte du prompt.
 
     Contrairement à ``run``, la première erreur arrête tout : un enregistrement incomplet serait
     rejoué en CI comme s'il était complet, et chaque appel suivant coûterait pour rien.
     """
-    return {case.id: model.answer(case) for case in cases}
+    return {case.id: Recording(case.fingerprint, model.answer(case)) for case in cases}
